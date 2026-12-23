@@ -179,6 +179,38 @@ vows.describe('level 2 optimizer')
     }, { level: 2 })
   )
   .addBatch(
+    optimizerContext('CSS-wide keywords', {
+      'are kept in shorthands': [
+        '.a{border:revert}.b{outline:initial}.c{background:unset}.d{transition:revert-layer}.e{animation:initial}.f{list-style:revert}',
+        '.a{border:revert}.b{outline:initial}.c{background:unset}.d{transition:revert-layer}.e{animation:initial}.f{list-style:revert}'
+      ],
+      'are kept in font shorthand': [
+        '.a{font:revert}.b{font:revert-layer}',
+        '.a{font:revert}.b{font:revert-layer}'
+      ],
+      'are replaced with a default value in background': [
+        '.a{background:initial}.b{background:initial;background-color:red}',
+        '.a{background:0 0}.b{background:red}'
+      ],
+      'are not mixed with longhand value': [
+        '.a{margin:revert;margin-top:0}.b{outline:initial;outline-style:solid}.c{background:red;background-size:revert-layer}',
+        '.a{margin:revert;margin-top:0}.b{outline:initial;outline-style:solid}.c{background:red;background-size:revert-layer}'
+      ],
+      'are not mixed with border components': [
+        '.a{border:inherit;border-color:transparent;border-style:solid}.b{border:1px solid red;border-color:unset}',
+        '.a{border:inherit;border-color:transparent;border-style:solid}.b{border:1px solid red;border-color:unset}'
+      ],
+      'are not mixed when merging longhands': [
+        '.a{margin-top:1px;margin-right:unset;margin-bottom:1px;margin-left:1px}',
+        '.a{margin-top:1px;margin-right:unset;margin-bottom:1px;margin-left:1px}'
+      ],
+      'are merged when all longhands have the same one': [
+        '.a{border-top-style:unset;border-right-style:unset;border-bottom-style:unset;border-left-style:unset}',
+        '.a{border-style:unset}'
+      ]
+    }, { level: 2 })
+  )
+  .addBatch(
     optimizerContext('fractional RGB colors', {
       'keeps fractional rgb in border and outline': [
         '.btn{background-image:linear-gradient(white,rgb(242.25,242.25,242.25));color:rgb(59.5,59.5,59.5);text-shadow:1px 1px 0 rgb(242.25,242.25,242.25);border:1px solid rgb(244.8,244.8,244.8);outline:thick double rgb(244.8,244.8,244.8)}',
