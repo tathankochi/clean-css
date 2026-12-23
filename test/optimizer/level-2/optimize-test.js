@@ -211,6 +211,30 @@ vows.describe('level 2 optimizer')
     }, { level: 2 })
   )
   .addBatch(
+    optimizerContext('important shorthands with many values', {
+      'border-radius': [
+        '.a{border-radius:1px 2px!important;border-top-left-radius:0!important}',
+        '.a{border-radius:0 2px 1px!important}'
+      ],
+      'transition': [
+        '.a{transition:opacity .3s,color 1s!important;transition-delay:2s!important}',
+        '.a{transition:opacity .3s 2s,color 1s 2s!important}'
+      ],
+      'animation': [
+        '.a{animation:one 1s,two 2s!important;animation-delay:3s!important}',
+        '.a{animation:1s 3s one,2s 3s two!important}'
+      ],
+      'background': [
+        '.a{background:url(one.png),url(two.png)!important;background-color:red!important}',
+        '.a{background:url(one.png),url(two.png) red!important}'
+      ],
+      'list from a longhand': [
+        '.a{background:url(one.png)!important;background-size:1px,2px!important}',
+        '.a{background:url(one.png) 0 0/1px,0 0/2px!important}'
+      ]
+    }, { level: 2 })
+  )
+  .addBatch(
     optimizerContext('limit rule merging', {
       'adjacent with as many rules as limit': [
         '.block--1{color:red}.block--2{color:red}.block--3{color:red}',
