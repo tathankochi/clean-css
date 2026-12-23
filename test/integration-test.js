@@ -1124,15 +1124,23 @@ vows.describe('integration tests')
       ],
       'hsl to hex #5': [
         'a{color:hsl(120,100%,25%)}',
-        'a{color:#007f00}'
+        'a{color:green}'
       ],
       'hsl to hex #6': [
         'a{color:hsl(99,66%,33%)}',
-        'a{color:#438b1c}'
+        'a{color:#438c1d}'
       ],
       'hsl to hex #7': [
         'a{color:hsl(360,100%,50%)}',
         'a{color:red}'
+      ],
+      'hsl to hex #8': [
+        'a{color:hsl(30,20%,50%)}',
+        'a{color:#998066}'
+      ],
+      'hsl to hex #9': [
+        'a{color:hsl(0,80%,50%)}',
+        'a{color:#e61a1a}'
       ],
       'hsla not to hex': [
         'a{color:hsl(99,66%,33%,.5)}',
@@ -1144,19 +1152,19 @@ vows.describe('integration tests')
       ],
       'hsl out of bounds #2': [
         'a{color:hsl(120,-100%,50%)}',
-        'a{color:#7f7f7f}'
+        'a{color:grey}'
       ],
       'hsl out of bounds #3': [
         'a{color:hsl(480,100%,25%)}',
-        'a{color:#007f00}'
+        'a{color:green}'
       ],
       'hsl out of bounds #4': [
         'a{color:hsl(-240,100%,75%)}',
-        'a{color:#7fff7f}'
+        'a{color:#80ff80}'
       ],
       'hsl out of bounds #5': [
         'a{color:hsl(-600,100%,75%)}',
-        'a{color:#7fff7f}'
+        'a{color:#80ff80}'
       ],
       'hsl out of bounds #6': [
         'a{color:hsl(0,0%,122%)}',
