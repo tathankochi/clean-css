@@ -319,6 +319,34 @@ vows.describe('level 2 optimizer')
     }, { level: 2 })
   )
   .addBatch(
+    optimizerContext('lists in shorthands', {
+      'are replaced by a single transition': [
+        '.a{transition:opacity .3s,color 1s;transition:none}.b{transition:opacity .3s,color 1s;transition:color 2s}',
+        '.a{transition:none}.b{transition:color 2s}'
+      ],
+      'are replaced by a single transition from another rule': [
+        '.a{transition:opacity .3s,color 1s}.b{margin:0}.a{transition:none}',
+        '.b{margin:0}.a{transition:none}'
+      ],
+      'are replaced by a single animation': [
+        '.a{animation:one 1s,two 2s;animation:none}',
+        '.a{animation:none}'
+      ],
+      'are replaced by a single background': [
+        '.a{background:url(one.png),url(two.png);background:red}',
+        '.a{background:red}'
+      ],
+      'do not get none as a transition property': [
+        '.a{transition:opacity .3s,color 1s;transition-property:none}.b{transition:none;transition-duration:1s,2s}',
+        '.a{transition:opacity .3s,color 1s;transition-property:none}.b{transition:none;transition-duration:1s,2s}'
+      ],
+      'do not get none as a prefixed transition property': [
+        '.a{-webkit-transition:opacity .3s,color 1s;-webkit-transition-property:none}',
+        '.a{-webkit-transition:opacity .3s,color 1s;-webkit-transition-property:none}'
+      ]
+    }, { level: 2 })
+  )
+  .addBatch(
     optimizerContext('unit merging', {
       'font-size': [
         'div{font-size:1rem;font-size:16px}',
