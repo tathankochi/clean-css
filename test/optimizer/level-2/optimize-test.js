@@ -391,6 +391,38 @@ vows.describe('level 2 optimizer')
     }, { level: { 1: { removeEmpty: false }, 2: { removeEmpty: false } } })
   )
   .addBatch(
+    optimizerContext('properties overridden more than once', {
+      'border side, border, and border side': [
+        '.a{border-left:2px solid red}.a{border:none}.a{border-left:1px solid #00f}',
+        '.a{border:none;border-left:1px solid #00f}'
+      ],
+      'border, border side, and border color': [
+        '.a{border:1px solid red;border-top:2px dotted #000;border-color:#00f}',
+        '.a{border:1px solid red;border-top:2px dotted #000;border-color:#00f}'
+      ],
+      'border and two border colors': [
+        '.a{border:1px solid red;border-color:#000;border-color:#00f}',
+        '.a{border:1px solid #00f}'
+      ],
+      'longhand before shorthand': [
+        '.a{outline-width:0;outline:1px dotted red;outline-color:#00f;outline-style:solid}',
+        '.a{outline:#00f solid 1px}'
+      ],
+      'shorthands with variable in between': [
+        '.a{outline:0;outline-width:var(--width);outline:2px solid red}',
+        '.a{outline-width:var(--width);outline:red solid 2px}'
+      ],
+      'longhands with variable in between': [
+        '.a{outline-width:0;outline-width:var(--width);outline-color:red;outline-style:solid}',
+        '.a{outline-width:0;outline-width:var(--width);outline-color:red;outline-style:solid}'
+      ],
+      'other properties in between': [
+        '.a{border:1px solid red;margin:0;color:red;border-color:#00f}',
+        '.a{border:1px solid #00f;margin:0;color:red}'
+      ]
+    }, { level: 2 })
+  )
+  .addBatch(
     optimizerContext('skipping properties', {
       'merging': [
         '.block{background:url(test.png);background-repeat:repeat-y;font:16px serif;font-weight:700;margin:10px;margin-top:12px}',
